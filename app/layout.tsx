@@ -16,7 +16,6 @@ export const metadata: Metadata = {
   title: "David Beauchamp's developer portfolio",
   description:
     "I am a full-stack developer with a passion for building web applications. I am currently looking for a new opportunity. Please contact me if you have any questions or would like to discuss a potential project.",
-  manifest: "/site.webmanifest",
   icons: {
     icon: [
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
