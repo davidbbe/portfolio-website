@@ -65,7 +65,7 @@ export const sectionAnchors: Record<SectionSlug, SceneAnchor> = {
       position: [0, -0.12, -0.48],
       rotation: [-0.035, 0.35, 0.025],
       scale: [0.98, 0.98, 0.98],
-      lateral: -SCENE_LATERAL.side,
+      lateral: SCENE_LATERAL.side,
     },
     materialPreset: "chrome",
     cameraHint: {
@@ -90,7 +90,7 @@ export const sectionAnchors: Record<SectionSlug, SceneAnchor> = {
       position: [0, 0.12, -0.34],
       rotation: [0.04, -0.16, -0.02],
       scale: [1.08, 1.08, 1.08],
-      lateral: SCENE_LATERAL.side * 0.55,
+      lateral: SCENE_LATERAL.side,
     },
     materialPreset: "chrome",
     cameraHint: {
@@ -115,7 +115,7 @@ export const sectionAnchors: Record<SectionSlug, SceneAnchor> = {
       position: [0, -0.08, -0.12],
       rotation: [0.015, 0.22, 0.015],
       scale: [1.18, 1.18, 1.18],
-      lateral: -SCENE_LATERAL.side * 0.8,
+      lateral: SCENE_LATERAL.side,
     },
     /** Neutral cool tint; avoid "neon" here — emissive + rim read as harsh green on the scan. */
     materialPreset: "glass",
