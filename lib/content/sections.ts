@@ -1,7 +1,6 @@
 export const site = {
   name: "David Beauchamp",
   role: "Full-stack developer",
-  availability: "Available for new work",
 };
 
 export const navLinks = [
@@ -35,7 +34,7 @@ export const about = {
     { text: " with accounts, payments and the kind of motion that makes people stay." },
   ] satisfies RichSegment[],
   columns: [
-    { label: "Core stack", body: "React, Next.js, TypeScript, Node.js, Prisma and PostgreSQL on Vercel." },
+    { label: "Core stack", body: "React, Next.js, TypeScript and Node.js on Vercel and Netlify, with Prisma, Postgres, Supabase and Neon for data." },
     { label: "Motion", body: "GSAP, Three.js and Framer Motion, tuned for 60fps on real phones." },
     { label: "Ships to", body: "The web, plus native iOS and Android builds through Capacitor." },
   ],
@@ -68,14 +67,6 @@ export const projects: readonly Project[] = [
     image: "/images/portfolio/Netflix-Roulette.webp",
   },
   {
-    slug: "skate-dog",
-    title: "Skate Dog",
-    summary: "3D skateboarding game for web, iOS and Android",
-    stack: "Three.js / Capacitor",
-    url: "https://skatedog.daveb.co",
-    image: "/images/portfolio/Skate-Dog-the-game.jpg",
-  },
-  {
     slug: "underwater-hockey-map",
     title: "Underwater Hockey Map",
     summary: "A worldwide club directory that players edit themselves",
@@ -90,6 +81,14 @@ export const projects: readonly Project[] = [
     stack: "Next.js / Places API",
     url: "https://www.restaurantroulette.app",
     image: "/images/portfolio/Restaurant-Roulette.webp",
+  },
+  {
+    slug: "skate-dog",
+    title: "Skate Dog",
+    summary: "3D skateboarding game for web, iOS and Android",
+    stack: "Three.js / Capacitor",
+    url: "https://skatedog.daveb.co",
+    image: "/images/portfolio/Skate-Dog-the-game.jpg",
   },
 ];
 

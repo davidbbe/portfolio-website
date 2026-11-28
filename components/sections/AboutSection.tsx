@@ -1,9 +1,11 @@
 "use client";
 
 import { Fragment, useEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Reveal from "@/components/ui/Reveal";
+import portrait from "@/public/images/about-portrait.jpg";
 import { about } from "@/lib/content/sections";
 import { prefersReducedMotion } from "@/lib/motion";
 
@@ -55,20 +57,33 @@ export default function AboutSection() {
 
   return (
     <section id="about" className="statement" aria-labelledby="about-title">
-      <h2 id="about-title" className="eyebrow mono">
-        {about.eyebrow}
-      </h2>
-      <p ref={textRef} className="statement__text">
-        <Words />
-      </p>
-      <Reveal className="statement__cols">
-        {about.columns.map((col) => (
-          <div key={col.label} data-reveal>
-            <span className="mono">{col.label}</span>
-            <p>{col.body}</p>
-          </div>
-        ))}
-      </Reveal>
+      <figure className="statement__portrait">
+        <div className="statement__portrait-frame">
+          <Image
+            src={portrait}
+            alt="David Beauchamp sitting on a stool with a laptop on his knee"
+            fill
+            sizes="(max-width: 760px) 360px, 440px"
+            placeholder="blur"
+          />
+        </div>
+      </figure>
+      <div className="statement__body">
+        <h2 id="about-title" className="eyebrow mono">
+          {about.eyebrow}
+        </h2>
+        <p ref={textRef} className="statement__text">
+          <Words />
+        </p>
+        <Reveal className="statement__cols">
+          {about.columns.map((col) => (
+            <div key={col.label} data-reveal>
+              <span className="mono">{col.label}</span>
+              <p>{col.body}</p>
+            </div>
+          ))}
+        </Reveal>
+      </div>
     </section>
   );
 }

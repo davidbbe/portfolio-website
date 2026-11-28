@@ -7,10 +7,6 @@ export default function TopBar() {
       <a className="mono" href="#top">
         {site.role}
       </a>
-      <span className="mono topbar__status">
-        <i aria-hidden="true" />
-        {site.availability}
-      </span>
       <nav className="mono topbar__nav" aria-label="Sections">
         {navLinks.map((link) => (
           <a key={link.href} href={link.href}>

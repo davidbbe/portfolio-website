@@ -57,7 +57,6 @@ export default function WorkIndex() {
         <h2 id="work-title" className="h2">
           Selected work
         </h2>
-        <span className="mono">({String(projects.length).padStart(2, "0")})</span>
       </div>
       <Reveal y={60} stagger={0.07}>
         <ul className="work__list" onPointerLeave={hide}>

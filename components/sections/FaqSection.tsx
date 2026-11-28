@@ -33,7 +33,6 @@ export default function FaqSection() {
         <h2 id="faq-title" className="h2">
           Questions
         </h2>
-        <span className="mono">({String(faqItems.length).padStart(2, "0")})</span>
       </div>
 
       <Reveal y={50} stagger={0.07}>

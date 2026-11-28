@@ -184,34 +184,13 @@ html.lenis body {
   right: 0;
   z-index: 40;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: 16px;
   padding: calc(env(safe-area-inset-top, 0px) + 18px) var(--gx-r) 18px var(--gx);
   mix-blend-mode: difference;
   color: #e6e9ed;
   animation: fade-up 0.9s var(--ease) calc(var(--intro) + 0.4s) backwards;
-}
-.topbar__status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.topbar__status i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #39e0c6;
-  animation: ping 2.2s infinite;
-}
-@keyframes ping {
-  0% {
-    box-shadow: 0 0 0 0 rgba(57, 224, 198, 0.55);
-  }
-  80%,
-  100% {
-    box-shadow: 0 0 0 10px rgba(57, 224, 198, 0);
-  }
 }
 .topbar__nav {
   display: flex;
@@ -249,6 +228,39 @@ html.lenis body {
   gap: clamp(20px, 3vh, 36px);
   padding: 120px var(--gx-r) clamp(24px, 4vh, 40px) var(--gx);
   container-type: inline-size;
+  isolation: isolate;
+  background: var(--ink);
+  color: var(--on-ink);
+  --line: var(--on-ink-line);
+  --muted: var(--on-ink-muted);
+}
+/* Full-bleed portrait, dimmed into the ink so the type sits on top of it. */
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.hero__bg img {
+  object-fit: cover;
+  object-position: 50% 30%;
+  animation: portrait-in 2.4s var(--ease) calc(var(--intro) - 0.3s) backwards;
+}
+/* Fade the photo into the ink at the bottom so the name and footer stay crisp. */
+.hero__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, var(--ink) 0%, rgba(11, 14, 19, 0.55) 28%, transparent 60%),
+    radial-gradient(ellipse at 50% 35%, transparent 40%, rgba(11, 14, 19, 0.6) 100%);
+}
+@keyframes portrait-in {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
 }
 .hero__top {
   --name-size: calc(100cqw * var(--name-fit));
@@ -316,7 +328,7 @@ html.lenis body {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  color: var(--ink);
+  color: var(--on-ink);
 }
 .scroll-cue span {
   position: relative;
@@ -329,7 +341,7 @@ html.lenis body {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--ink);
+  background: var(--on-ink);
   animation: drip 1.8s var(--ease) infinite;
 }
 @keyframes drip {
@@ -342,19 +354,46 @@ html.lenis body {
   }
 }
 
-/* ── about statement ── */
+/* ── about statement: pinned portrait on the left, statement on the right ── */
 .statement {
   display: grid;
-  gap: clamp(40px, 7vh, 80px);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  align-items: start;
+  gap: clamp(32px, 5vw, 96px);
   padding: clamp(96px, 18vh, 200px) var(--gx-r) clamp(80px, 14vh, 160px) var(--gx);
 }
-.statement > .eyebrow {
+.statement .eyebrow {
   font-family: var(--mono);
+}
+.statement__portrait {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+/* 4:5 frame, capped so the whole frame and caption fit under the top bar on short screens. */
+.statement__portrait-frame {
+  position: relative;
+  width: min(100%, 440px, calc((100svh - 160px) * 0.8));
+  aspect-ratio: 4 / 5;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--line);
+}
+/* Anchored to the top so the crop only ever trims the stool, never the hair. */
+.statement__portrait-frame img {
+  object-fit: cover;
+  object-position: 50% 0%;
+}
+.statement__body {
+  display: grid;
+  gap: clamp(40px, 7vh, 80px);
 }
 .statement__text {
   margin: 0;
   max-width: 22ch;
-  font-size: clamp(30px, 4.6vw, 76px);
+  font-size: clamp(28px, 3.8vw, 64px);
   line-height: 1.04;
   letter-spacing: -0.025em;
   font-variation-settings: "wdth" 88, "wght" 500;
@@ -365,7 +404,7 @@ html.lenis body {
 }
 .statement__cols {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 24px;
   border-top: 1px solid var(--line);
   padding-top: 24px;
@@ -755,14 +794,7 @@ html.lenis body {
 }
 .contact-form__foot {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-}
-.contact-form__foot p {
-  margin: 0;
-  color: var(--on-ink-muted);
+  justify-content: flex-end;
 }
 .magnet-zone {
   display: inline-block;
@@ -867,10 +899,6 @@ html.lenis body {
 
 /* ── responsive ── */
 @media (max-width: 760px) {
-  .topbar {
-    grid-template-columns: 1fr auto;
-  }
-  .topbar__status,
   .topbar > a:first-child {
     display: none;
   }
@@ -889,9 +917,15 @@ html.lenis body {
     padding: 0;
     font-size: 22px;
   }
-  .statement__cols,
+  .statement,
   .contact__grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .statement__portrait {
+    position: static;
+  }
+  .statement__portrait-frame {
+    width: min(100%, 360px);
   }
   .work-row {
     grid-template-columns: minmax(0, 1fr) 28px;
@@ -930,10 +964,10 @@ html.lenis body {
     display: none;
   }
   .topbar,
+  .hero__bg img,
   .hero__letter,
   .hero__lede > span,
   .hero__foot > *,
-  .topbar__status i,
   .scroll-cue span::after {
     animation: none;
   }

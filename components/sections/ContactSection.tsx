@@ -163,7 +163,6 @@ export default function ContactSection() {
               />
             </div>
             <div className="contact-form__foot">
-              <p className="mono">Replies come straight to your inbox.</p>
               <Magnetic>
                 <button type="submit" className={`send-btn is-${status}`} disabled={isDisabled}>
                   <span data-magnet-label className="send-btn__label">

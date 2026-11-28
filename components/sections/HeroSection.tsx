@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import RichText from "@/components/ui/RichText";
+import portrait from "@/public/images/hero-portrait.jpg";
 import { hero } from "@/lib/content/sections";
 import { hasFinePointer, prefersReducedMotion } from "@/lib/motion";
 
@@ -31,6 +33,13 @@ export default function HeroSection() {
       gsap.to("[data-line='0']", { xPercent: -9, ease: "none", scrollTrigger: scrub });
       gsap.to("[data-line='1']", { xPercent: 7, ease: "none", scrollTrigger: scrub });
       gsap.to(".hero__lede, .hero__foot", { opacity: 0, y: -40, ease: "none", scrollTrigger: { ...scrub, end: "60% top" } });
+      // The portrait holds still while the page scrolls up over it, dimming as it goes.
+      gsap.to(".hero__bg", {
+        y: () => section.offsetHeight,
+        opacity: 0.35,
+        ease: "none",
+        scrollTrigger: { ...scrub, invalidateOnRefresh: true },
+      });
     }, section);
 
     if (!hasFinePointer()) return () => ctx.revert();
@@ -82,6 +91,9 @@ export default function HeroSection() {
 
   return (
     <section ref={sectionRef} className="hero" aria-label="Introduction">
+      <div className="hero__bg" aria-hidden="true">
+        <Image src={portrait} alt="" fill preload sizes="100vw" placeholder="blur" />
+      </div>
       <div className="hero__top">
         <h1 ref={nameRef} className="hero__name" aria-label={`${hero.firstName} ${hero.lastName}`}>
           {lines.map((line, li) => (
