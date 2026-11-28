@@ -29,20 +29,17 @@ export default function FaqSection() {
 
   return (
     <section id="faq" className="faq" aria-labelledby="faq-title">
-      <Reveal className="faq__grid">
-        <div className="faq__intro" data-reveal>
-          <span className="eyebrow">FAQ</span>
-          <h2 id="faq-title" className="faq__title">
-            Questions, <span>answered.</span>
-          </h2>
-          <p>
-            Something else on your mind? <a href="#contact">Ask me directly.</a>
-          </p>
-        </div>
+      <div className="section-head">
+        <h2 id="faq-title" className="h2">
+          Questions
+        </h2>
+        <span className="mono">({String(faqItems.length).padStart(2, "0")})</span>
+      </div>
 
+      <Reveal y={50} stagger={0.07}>
         <ul
           className="faq__list"
-          // Answers change the page height; keep scroll-linked animations below in sync.
+          // Answers change the page height; keep the scroll-linked animations below in sync.
           onTransitionEnd={(e) => {
             if (e.propertyName === "grid-template-rows") ScrollTrigger.refresh();
           }}
@@ -79,7 +76,7 @@ export default function FaqSection() {
                         alt={item.image.alt}
                         width={item.image.width}
                         height={item.image.height}
-                        sizes="(max-width: 820px) 100vw, 640px"
+                        sizes="(max-width: 760px) 100vw, 720px"
                       />
                     )}
                   </div>
@@ -89,6 +86,10 @@ export default function FaqSection() {
           })}
         </ul>
       </Reveal>
+
+      <p className="faq__more mono">
+        Something else? <a href="#contact">Ask me directly ↓</a>
+      </p>
     </section>
   );
 }

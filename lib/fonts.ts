@@ -1,12 +1,21 @@
-import { Bricolage_Grotesque, Inter } from "next/font/google";
+import { Archivo, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 
-export const displayFont = Bricolage_Grotesque({
+/** Variable width + weight: the hero letters animate both axes. */
+export const displayFont = Archivo({
   subsets: ["latin"],
   variable: "--font-display",
-  axes: ["opsz"],
+  axes: ["wdth"],
 });
 
-export const bodyFont = Inter({
+export const serifFont = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-body",
+  variable: "--font-serif",
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
+export const monoFont = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  weight: ["400", "500"],
 });

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { bodyFont, displayFont } from "@/lib/fonts";
+import { displayFont, monoFont, serifFont } from "@/lib/fonts";
 import AppProviders from "@/components/providers/app-providers";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
@@ -47,7 +47,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${displayFont.variable} ${bodyFont.variable} antialiased`}
+      className={`${displayFont.variable} ${serifFont.variable} ${monoFont.variable} antialiased`}
     >
       <body className="site-body">
         <AppProviders>{children}</AppProviders>

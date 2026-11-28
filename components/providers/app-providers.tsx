@@ -15,9 +15,9 @@ export default function AppProviders({
         position="bottom-center"
         toastOptions={{
           style: {
-            background: "#16181D",
-            color: "#F0F1EC",
-            border: "1px solid rgba(240, 241, 236, 0.12)",
+            background: "#0B0E13",
+            color: "#E6E9ED",
+            border: "1px solid rgba(230, 233, 237, 0.16)",
             borderRadius: "999px",
             fontSize: "14px",
           },

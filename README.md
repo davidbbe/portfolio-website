@@ -1,6 +1,6 @@
 # Creative portfolio (Next.js)
 
-Single-page, work-first portfolio: a pinned horizontal project gallery with expanding case studies, GSAP motion and Lenis-smoothed scrolling.
+Single-page editorial portfolio: a kinetic variable-font wordmark, a hover-preview work index, GSAP motion and Lenis-smoothed scrolling.
 
 ## Setup
 
@@ -32,12 +32,14 @@ load-nvmrc
 
 The home route composes these sections in order:
 
-- **Header** — hides while scrolling down, returns on scroll up; highlights the current section
-- **Hero** — one-line thesis with a word-by-word reveal
-- **Work** — pinned horizontal gallery; each card opens a full case study (shared-image transition, Esc to close, “Next project”)
-- **About** — short bio and capabilities
+- **Loader** — a CSS-only 000 → 100 counter that wipes away into the hero (skipped for reduced motion)
+- **Top bar** — fixed, difference-blended so it reads on both the paper and ink sections
+- **Hero** — the name set in Archivo; letters widen and thicken near the cursor
+- **About** — a statement that lights up word by word as you scroll
+- **Work** — a project index; rows fill with ink on hover and a preview image follows the cursor
+- **Stack** — two marquee rows that speed up and lean with scroll velocity
 - **FAQ** — accordion
-- **Contact** — form that sends through Resend (`actions/sendEmail.ts`)
+- **Contact** — the page folds into ink; form sends through Resend (`actions/sendEmail.ts`)
 
 All copy and project data live in `lib/content/sections.ts`.
 
@@ -48,14 +50,15 @@ All copy and project data live in `lib/content/sections.ts`.
 | Runtime | Node.js 24 (nvm, see `.nvmrc`) |
 | Framework | Next.js (App Router), React 19, TypeScript |
 | Styling | Project styles in `styles/site.css` (imported from `app/globals.css`, alongside Tailwind) |
-| Typography | `next/font/google` — Bricolage Grotesque (display) and Inter (body) as CSS variables |
+| Typography | `next/font/google` — Archivo (variable width + weight), Instrument Serif (accents) and JetBrains Mono (labels) |
 | Scroll & motion | Lenis (`hooks/useSmoothScroll.ts`), GSAP + ScrollTrigger; shared easings and durations in `lib/motion.ts` |
 | Email | Resend + React Email |
 
 ## Behavior notes
 
-- **Reduced motion** — with `prefers-reduced-motion: reduce`, smooth scrolling, reveals and the gallery’s scaling/parallax are off; the gallery still scrolls and case studies open without transitions.
-- **Custom cursor** — only on mouse/trackpad devices (`components/ui/Cursor.tsx`); elements with `data-cursor="Label"` show a labelled bubble.
+- **Reduced motion** — with `prefers-reduced-motion: reduce`, the loader, intro, smooth scrolling, reveals, marquee and cursor effects are all off.
+- **Custom cursor** — only on mouse/trackpad devices (`components/ui/Cursor.tsx`); it grows over links and hides over `data-cursor="hide"`.
+- **Hero sizing** — `--name-fit` in `styles/site.css` sizes the name to fill its column; re-measure it if you change the name or font.
 - **Local dev** — `next dev` on Turbopack currently fails to resolve `next/font/google`; `npx next dev --webpack` works.
 - **Analytics** — `@next/third-parties/google` loads Google Analytics in the root layout (replace or remove the measurement ID for your own property).
 
@@ -63,8 +66,8 @@ All copy and project data live in `lib/content/sections.ts`.
 
 - `app/` — App Router entry (`layout.tsx`, `page.tsx`, `globals.css`)
 - `components/portfolio-page.tsx` — composes the page
-- `components/sections/` — header, hero, work gallery + case study, about, FAQ, contact, footer
-- `components/ui/` — cursor, magnetic button wrapper, scroll reveal
+- `components/sections/` — loader, top bar, hero, about, work index, stack marquee, FAQ, contact
+- `components/ui/` — cursor, magnetic button wrapper, scroll reveal, rich text
 - `components/providers/` — smooth scroll and toasts
 - `hooks/` — Lenis integration
 - `lib/content/` — site copy and project data

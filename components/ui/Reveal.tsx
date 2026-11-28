@@ -26,7 +26,7 @@ export default function Reveal({ children, className, y = 50, stagger = 0.08 }: 
       gsap.from(el.querySelectorAll("[data-reveal]"), {
         y,
         opacity: 0,
-        duration: DURATION.slow,
+        duration: DURATION.reveal,
         stagger,
         ease: EASE.out,
         scrollTrigger: { trigger: el, start: "top 82%", once: true },

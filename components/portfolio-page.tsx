@@ -1,27 +1,26 @@
-import SiteHeader from "./sections/SiteHeader";
+import Loader from "./sections/Loader";
+import TopBar from "./sections/TopBar";
 import HeroSection from "./sections/HeroSection";
-import WorkGallery from "./sections/WorkGallery";
 import AboutSection from "./sections/AboutSection";
+import WorkIndex from "./sections/WorkIndex";
+import StackMarquee from "./sections/StackMarquee";
 import FaqSection from "./sections/FaqSection";
 import ContactSection from "./sections/ContactSection";
-import FooterSection from "./sections/FooterSection";
 import Cursor from "./ui/Cursor";
 
 export default function PortfolioPage() {
   return (
     <>
-      {/* The case study renders outside this wrapper and makes it inert while open. */}
-      <div id="site-content">
-        <SiteHeader />
-        <main id="top">
-          <HeroSection />
-          <WorkGallery />
-          <AboutSection />
-          <FaqSection />
-          <ContactSection />
-        </main>
-        <FooterSection />
-      </div>
+      <Loader />
+      <TopBar />
+      <main id="top">
+        <HeroSection />
+        <AboutSection />
+        <WorkIndex />
+        <StackMarquee />
+        <FaqSection />
+        <ContactSection />
+      </main>
       <Cursor />
     </>
   );

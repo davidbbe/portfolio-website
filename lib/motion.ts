@@ -3,15 +3,11 @@
  */
 export const EASE = {
   out: "expo.out",
-  inOut: "expo.inOut",
-  in: "power2.in",
   spring: "elastic.out(1, 0.35)",
 } as const;
 
 export const DURATION = {
-  fast: 0.45,
-  base: 1,
-  slow: 1.3,
+  reveal: 1.3,
 } as const;
 
 export function prefersReducedMotion(): boolean {
