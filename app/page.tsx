@@ -1,5 +1,5 @@
-import CreativePortfolioPage from "@/components/creative-portfolio-page";
+import PortfolioPage from "@/components/portfolio-page";
 
 export default function Home() {
-  return <CreativePortfolioPage />;
+  return <PortfolioPage />;
 }

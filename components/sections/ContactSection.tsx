@@ -1,132 +1,45 @@
 "use client";
 
-import { useRef, useState, useCallback } from "react";
+import { useCallback, useRef, useState } from "react";
 import toast from "react-hot-toast";
-import { footerContact } from "@/lib/content/sections";
+import Magnetic from "@/components/ui/Magnetic";
+import Reveal from "@/components/ui/Reveal";
+import { contact, socialLinks } from "@/lib/content/sections";
 import { sendContactFormEmail } from "@/actions/sendEmail";
 
 type FormStatus = "idle" | "sending" | "success" | "error";
 
-function SendIcon() {
-  return (
-    <svg
-      className="contact-btn-icon contact-btn-icon--send"
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M22 2 11 13" className="contact-send-path" />
-      <path d="M22 2 15 22 11 13 2 9z" className="contact-send-plane" />
-    </svg>
-  );
-}
+const STATUS_TEXT: Record<FormStatus, string> = {
+  idle: "",
+  sending: "Sending your message",
+  success: "Message sent. I'll get back to you soon.",
+  error: "Your message didn't send. Please try again.",
+};
 
-function SendingIndicator() {
+function ButtonContent({ status }: { status: FormStatus }) {
+  if (status === "sending") {
+    return (
+      <>
+        <span className="send-btn__spinner" aria-hidden="true" />
+        Sending
+      </>
+    );
+  }
+  if (status === "success") {
+    return (
+      <>
+        <svg className="send-btn__check" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        Message sent
+      </>
+    );
+  }
+  if (status === "error") return <>Try again</>;
   return (
-    <div className="contact-sending">
-      <svg
-        className="contact-sending__orbit"
-        width="22"
-        height="22"
-        viewBox="0 0 22 22"
-        fill="none"
-      >
-        <circle
-          cx="11"
-          cy="11"
-          r="9"
-          stroke="rgba(128, 169, 255, 0.2)"
-          strokeWidth="2"
-        />
-        <circle
-          cx="11"
-          cy="11"
-          r="9"
-          stroke="url(#sendingGrad)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeDasharray="14 42"
-          className="contact-sending__arc"
-        />
-        <defs>
-          <linearGradient id="sendingGrad" x1="0" y1="0" x2="22" y2="22">
-            <stop stopColor="#7bdbd4" />
-            <stop offset="1" stopColor="#6c90ff" />
-          </linearGradient>
-        </defs>
-      </svg>
-      <span className="contact-sending__text">Sending</span>
-      <span className="contact-sending__dots">
-        <span className="contact-sending__dot" />
-        <span className="contact-sending__dot" />
-        <span className="contact-sending__dot" />
-      </span>
-    </div>
-  );
-}
-
-function SuccessIndicator() {
-  return (
-    <div className="contact-success">
-      <svg
-        className="contact-success__check"
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-      >
-        <circle
-          cx="12"
-          cy="12"
-          r="10"
-          stroke="url(#successGrad)"
-          strokeWidth="2"
-          className="contact-success__circle"
-        />
-        <path
-          d="M8 12.5l2.5 3L16 9"
-          stroke="#7bdbd4"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="contact-success__tick"
-        />
-        <defs>
-          <linearGradient id="successGrad" x1="2" y1="2" x2="22" y2="22">
-            <stop stopColor="#7bdbd4" />
-            <stop offset="1" stopColor="#45c5bc" />
-          </linearGradient>
-        </defs>
-      </svg>
-      <span className="contact-success__text">Message sent</span>
-    </div>
-  );
-}
-
-function ErrorIndicator() {
-  return (
-    <div className="contact-error-state">
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="#ff6b6b"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <circle cx="12" cy="12" r="10" />
-        <line x1="15" y1="9" x2="9" y2="15" />
-        <line x1="9" y1="9" x2="15" y2="15" />
-      </svg>
-      <span className="contact-error-state__text">Failed to send</span>
-    </div>
+    <>
+      Send message <span aria-hidden="true">↗</span>
+    </>
   );
 }
 
@@ -151,65 +64,70 @@ export default function ContactSection() {
   const isDisabled = status === "sending" || status === "success";
 
   return (
-    <section
-      id="contact"
-      data-scene-section="contact"
-      data-reveal-variant="softReveal"
-      className="creative-section creative-section--contact"
-    >
-      <p data-reveal className="eyebrow">
-        Contact
-      </p>
-      <h2 data-reveal className="section-title">
-        {footerContact.title}
-      </h2>
-      <p data-reveal className="section-copy">
-        {footerContact.body}
-      </p>
-
-      <form
-        ref={formRef}
-        data-reveal
-        className="creative-contact-form"
-        action={handleSubmit}
-      >
-        <input
-          className="creative-contact-form__input"
-          name="senderEmail"
-          type="email"
-          required
-          maxLength={500}
-          placeholder="Your email"
-          autoComplete="email"
-          disabled={isDisabled}
-        />
-        <textarea
-          className="creative-contact-form__textarea"
-          name="message"
-          placeholder="Your message"
-          required
-          maxLength={5000}
-          rows={6}
-          disabled={isDisabled}
-        />
-        <button
-          type="submit"
-          className={`creative-btn creative-btn--solid creative-contact-form__submit contact-btn--${status}`}
-          disabled={isDisabled}
-        >
-          <span className="contact-btn__content">
-            {status === "idle" && (
-              <>
-                <SendIcon />
-                <span>Send Message</span>
-              </>
-            )}
-            {status === "sending" && <SendingIndicator />}
-            {status === "success" && <SuccessIndicator />}
-            {status === "error" && <ErrorIndicator />}
+    <section id="contact" className="contact" aria-labelledby="contact-title">
+      <Reveal className="contact__grid">
+        <div className="contact__intro">
+          <span className="eyebrow" data-reveal>
+            {contact.eyebrow}
           </span>
-        </button>
-      </form>
+          <h2 id="contact-title" className="contact__title" data-reveal>
+            {contact.title} <span>{contact.titleSoft}</span>
+          </h2>
+          <p className="contact__body" data-reveal>
+            {contact.body}
+          </p>
+          <ul className="contact__links" data-reveal>
+            {socialLinks.map((link) => (
+              <li key={link.label}>
+                <a href={link.href} target="_blank" rel="noopener noreferrer">
+                  {link.label} <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <form ref={formRef} className="contact-form" action={handleSubmit} data-reveal>
+          <div className="field">
+            <label htmlFor="contact-email">Your email</label>
+            <input
+              id="contact-email"
+              name="senderEmail"
+              type="email"
+              required
+              maxLength={500}
+              placeholder="you@company.com"
+              autoComplete="email"
+              disabled={isDisabled}
+            />
+          </div>
+          <div className="field">
+            <label htmlFor="contact-message">Message</label>
+            <textarea
+              id="contact-message"
+              name="message"
+              required
+              maxLength={5000}
+              rows={6}
+              placeholder="What are you building, and when do you need it?"
+              disabled={isDisabled}
+            />
+          </div>
+          <div className="contact-form__foot">
+            <p className="contact-form__note">Replies come straight to your inbox.</p>
+            <Magnetic>
+              <button type="submit" className={`send-btn is-${status}`} disabled={isDisabled}>
+                <span data-magnet-label className="send-btn__label">
+                  <ButtonContent status={status} />
+                </span>
+              </button>
+            </Magnetic>
+          </div>
+          <p className="sr-only" aria-live="polite">
+            {STATUS_TEXT[status]}
+          </p>
+        </form>
+      </Reveal>
     </section>
   );
 }

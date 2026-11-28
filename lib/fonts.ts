@@ -1,13 +1,12 @@
-import { Manrope, Sora } from "next/font/google";
+import { Bricolage_Grotesque, Inter } from "next/font/google";
 
-export const sora = Sora({
+export const displayFont = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-sora",
-  weight: ["400", "600", "700", "800"],
+  variable: "--font-display",
+  axes: ["opsz"],
 });
 
-export const manrope = Manrope({
+export const bodyFont = Inter({
   subsets: ["latin"],
-  variable: "--font-manrope",
-  weight: ["400", "500", "600", "700"],
+  variable: "--font-body",
 });

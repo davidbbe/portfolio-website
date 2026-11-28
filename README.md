@@ -1,6 +1,6 @@
 # Creative portfolio (Next.js)
 
-Single-page portfolio with scroll-driven 2D reveals, a global React Three Fiber scene tied to section state, and Lenis-smoothed scrolling.
+Single-page, work-first portfolio: a pinned horizontal project gallery with expanding case studies, GSAP motion and Lenis-smoothed scrolling.
 
 ## Setup
 
@@ -32,13 +32,14 @@ load-nvmrc
 
 The home route composes these sections in order:
 
-- **Hero** — primary headline and CTAs  
-- **About me** — stack-focused content blocks  
-- **Projects** — step-style narrative cards  
-- **FAQ** — questions and answers  
-- **Contact** — closing / footer-style messaging  
+- **Header** — hides while scrolling down, returns on scroll up; highlights the current section
+- **Hero** — one-line thesis with a word-by-word reveal
+- **Work** — pinned horizontal gallery; each card opens a full case study (shared-image transition, Esc to close, “Next project”)
+- **About** — short bio and capabilities
+- **FAQ** — accordion
+- **Contact** — form that sends through Resend (`actions/sendEmail.ts`)
 
-Copy and structured section data live in `lib/content/sections.ts`. Section order and scroll/scene defaults are centralized in `lib/scene/sceneConfig.ts` (aligned with `SectionSlug` in `lib/scene/types.ts`).
+All copy and project data live in `lib/content/sections.ts`.
 
 ## Stack
 
@@ -46,24 +47,25 @@ Copy and structured section data live in `lib/content/sections.ts`. Section orde
 |------|------|
 | Runtime | Node.js 24 (nvm, see `.nvmrc`) |
 | Framework | Next.js (App Router), React 19, TypeScript |
-| Styling | Tailwind CSS + project styles in `styles/creative.css` (imported from `app/globals.css`) |
-| Typography | `next/font/google` — Sora and Manrope as CSS variables |
-| 3D | Three.js, React Three Fiber, Drei, `@react-three/postprocessing` (bloom, film-style noise, chromatic aberration via `postprocessing`) |
-| Scroll & motion | Lenis (`useSmoothScroll`), GSAP + ScrollTrigger (`useSectionScrollTriggers`) for section-scoped reveals and active-section updates |
-| State | `SceneStateProvider` — active section drives the 3D rig and interactions |
+| Styling | Project styles in `styles/site.css` (imported from `app/globals.css`, alongside Tailwind) |
+| Typography | `next/font/google` — Bricolage Grotesque (display) and Inter (body) as CSS variables |
+| Scroll & motion | Lenis (`hooks/useSmoothScroll.ts`), GSAP + ScrollTrigger; shared easings and durations in `lib/motion.ts` |
+| Email | Resend + React Email |
 
 ## Behavior notes
 
-- **Global canvas** — `GlobalSceneCanvas` renders the WebGL layer; it is **disabled** when `prefers-reduced-motion: reduce` is set or on viewports **≤768px** wide, so small screens and motion-sensitive users get a lighter experience.
-- **Reveal animations** — `[data-reveal]` elements are normalized for reduced-motion users (visible, no skew/offset tweens).
+- **Reduced motion** — with `prefers-reduced-motion: reduce`, smooth scrolling, reveals and the gallery’s scaling/parallax are off; the gallery still scrolls and case studies open without transitions.
+- **Custom cursor** — only on mouse/trackpad devices (`components/ui/Cursor.tsx`); elements with `data-cursor="Label"` show a labelled bubble.
+- **Local dev** — `next dev` on Turbopack currently fails to resolve `next/font/google`; `npx next dev --webpack` works.
 - **Analytics** — `@next/third-parties/google` loads Google Analytics in the root layout (replace or remove the measurement ID for your own property).
 
 ## Project layout (high level)
 
 - `app/` — App Router entry (`layout.tsx`, `page.tsx`, `globals.css`)
-- `components/canvas/` — scene shell, rig, objects, post-processing
-- `components/sections/` — page sections and shared pieces (e.g. `RevealText`, `SectionInteractiveLayer`)
-- `components/providers/` — smooth scroll + scene context wiring
-- `hooks/` — Lenis integration and GSAP scroll triggers
-- `context/` — active section for the 3D layer
-- `lib/scene/` — anchors, types, and scene configuration
+- `components/portfolio-page.tsx` — composes the page
+- `components/sections/` — header, hero, work gallery + case study, about, FAQ, contact, footer
+- `components/ui/` — cursor, magnetic button wrapper, scroll reveal
+- `components/providers/` — smooth scroll and toasts
+- `hooks/` — Lenis integration
+- `lib/content/` — site copy and project data
+- `lib/motion.ts` — shared motion tokens and helpers

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { manrope, sora } from "@/lib/fonts";
+import { bodyFont, displayFont } from "@/lib/fonts";
 import AppProviders from "@/components/providers/app-providers";
-import GlobalSceneCanvas from "@/components/canvas/GlobalSceneCanvas";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
 const siteUrl =
@@ -48,13 +47,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sora.variable} ${manrope.variable} antialiased`}
+      className={`${displayFont.variable} ${bodyFont.variable} antialiased`}
     >
-      <body className="creative-body">
-        <AppProviders>
-          <GlobalSceneCanvas />
-          {children}
-        </AppProviders>
+      <body className="site-body">
+        <AppProviders>{children}</AppProviders>
       </body>
       <GoogleAnalytics gaId="G-PBHQ84CY3T" />
     </html>

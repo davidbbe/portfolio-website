@@ -1,179 +1,168 @@
-export const heroSection = {
-  subLines: [
-    "I specialize in building high-performance web applications using React, Next.js, TypeScript, and motion animation libraries like GSAP, Framer Motion, and Three.js.",
-  ],
-  ctas: [
-    { label: "View my work", href: "/#projects" },
-    { label: "Contact me", href: "/contact" },
-  ],
+export const site = {
+  name: "David Beauchamp",
+  role: "Full-stack developer",
+  stack: "React, Next.js, TypeScript",
+  availability: "Open to work",
 };
 
-export type AboutMeBrand = {
-  name: string;
-  icon: string;
+export const navLinks = [
+  { label: "Work", href: "#work" },
+  { label: "About", href: "#about" },
+  { label: "FAQ", href: "#faq" },
+  { label: "Contact", href: "#contact" },
+] as const;
+
+export type HeroSegment = { text: string; soft?: boolean };
+
+export const hero = {
+  eyebrow: "Full-stack developer · React, Next.js, TypeScript",
+  headline: [
+    { text: "Five products." },
+    { text: "Designed, built and shipped", soft: true },
+    { text: "by one developer." },
+  ] satisfies HeroSegment[],
+  browseHint: "Scroll to browse the work, or click any project for the full story.",
+  stackLine: "Next.js · Prisma · PostgreSQL · Stripe · GSAP · Three.js",
 };
 
-export type AboutMeCategory = {
+export type Project = {
+  slug: string;
   title: string;
-  brands: AboutMeBrand[];
+  kind: string;
+  url: string;
+  image: string;
+  /** Short label on the gallery card. */
+  chip: string;
+  /** Highlight the chip in the accent color (reserved for real outcomes). */
+  accentChip?: boolean;
+  platform: string;
+  highlight: string;
+  what: string;
+  built: string;
+  tags: readonly string[];
 };
 
-export const aboutMe: AboutMeCategory[] = [
+export const projects: readonly Project[] = [
   {
-    title: "Preferred Stack",
-    brands: [
-      { name: "React", icon: "react" },
-      { name: "Next.js", icon: "nextjs" },
-      { name: "TypeScript", icon: "typescript" },
-      { name: "Tailwind", icon: "tailwind" },
-      { name: "Node.js", icon: "nodejs" },
-      { name: "Prisma", icon: "prisma" },
-      { name: "PostgreSQL", icon: "postgresql" },
-      { name: "Vercel", icon: "vercel" }
-    ],
+    slug: "greeting-card-fun",
+    title: "Greeting Card Fun",
+    kind: "AI e-card app",
+    url: "https://www.greetingcardfun.com",
+    image: "/images/portfolio/Greeting-Card-Fun.webp",
+    chip: "AI + Stripe",
+    platform: "Web",
+    highlight: "Credit-based pricing with Stripe",
+    what: "Turns a favorite photo into a funny personalized e-card with AI image generation. People pick a template, upload a face, customize the message, then download or share it by link, email, text or WhatsApp.",
+    built: "The whole product: user accounts, credit-based pricing with Stripe, scheduled sending and a community gallery of shared cards, with GSAP motion throughout.",
+    tags: ["Next.js", "React", "TypeScript", "Tailwind", "Prisma", "PostgreSQL", "Neon", "Stripe", "GSAP", "Vercel", "Better Auth", "Gemini API"],
   },
   {
-    title: "Other Stacks I know",
-    brands: [
-      { name: "Netlify", icon: "netlify" },
-      { name: "Neon Database", icon: "neon" },
-      { name: "Supabase", icon: "supabase" },
-      { name: "Shopify", icon: "shopify" },
-      { name: "Remix", icon: "remix" },
-      { name: "Gatsby.js", icon: "gatsby" },
-      { name: "WordPress", icon: "wordpress" },
-      { name: "Contentful", icon: "contentful" },
-      { name: "Strapi", icon: "strapi" },
-    ],
+    slug: "netflix-roulette",
+    title: "Netflix Roulette",
+    kind: "Movie and show picker",
+    url: "https://tvroulette.app",
+    image: "/images/portfolio/Netflix-Roulette.webp",
+    chip: "1.3k monthly users",
+    accentChip: true,
+    platform: "Web",
+    highlight: "1.3k monthly users and a top Google rank",
+    what: "Searches IMDB, TMDB, OMDB and JustWatch to pick a movie or TV show to watch when you can't decide.",
+    built: "An interactive UI with layered animations designed to hold attention. It has over 1.3k monthly active users and ranks near the top of Google for \"Netflix Roulette\".",
+    tags: ["Gatsby.js", "GSAP", "Styled Components", "React Query", "Contentful", "Netlify", "IMDB API", "OMDB API"],
   },
   {
-    title: "Tools I use",
-    brands: [
-      { name: "Stripe", icon: "stripe" },
-      { name: "Three.js", icon: "threejs" },
-      { name: "GSAP", icon: "gsap" },
-      { name: "Motion Animation Libraries", icon: "motion" },
-      { name: "Vite", icon: "vite" },
-      { name: "Cursor", icon: "cursor" },
-      { name: "Capacitor", icon: "capacitor" },
-      { name: "Figma", icon: "figma" },
-      { name: "Xcode", icon: "xcode" },
-      { name: "Android Studio", icon: "androidstudio" }
-    ],
+    slug: "skate-dog",
+    title: "Skate Dog",
+    kind: "3D game",
+    url: "https://skatedog.daveb.co",
+    image: "/images/portfolio/Skate-Dog-the-game.jpg",
+    chip: "Web · iOS · Android",
+    platform: "Web, iOS and Android",
+    highlight: "Native builds from one codebase",
+    what: "A simple skateboarding game set in a 3D environment with a physics simulation.",
+    built: "The Three.js world and physics, plus native iOS and Android apps built with Capacitor and a Neon database for high scores.",
+    tags: ["React", "Vite", "Tailwind", "Three.js", "Capacitor", "Xcode", "Android Studio", "PostgreSQL", "Neon", "Vercel"],
+  },
+  {
+    slug: "underwater-hockey-map",
+    title: "Underwater Hockey Map",
+    kind: "Community map",
+    url: "https://uwhmap.com",
+    image: "/images/portfolio/Underwater-Hockey-Map.jpg",
+    chip: "Maps + Places",
+    platform: "Web",
+    highlight: "Players keep the data current themselves",
+    what: "A worldwide map of underwater hockey clubs that anyone can browse.",
+    built: "Google Maps and Places integration, login and user accounts, and full create, edit and delete so players keep the club database current themselves.",
+    tags: ["Next.js", "NextAuth", "Prisma", "PostgreSQL", "Vercel", "Google Maps API", "Google Places API", "Tailwind", "Shadcn", "React Query"],
+  },
+  {
+    slug: "restaurant-roulette",
+    title: "Restaurant Roulette",
+    kind: "Location search",
+    url: "https://www.restaurantroulette.app",
+    image: "/images/portfolio/Restaurant-Roulette.webp",
+    chip: "Places API",
+    platform: "Web",
+    highlight: "Location-aware search",
+    what: "Finds restaurants around your location and picks one for you.",
+    built: "Google Places and Maps search tied to the visitor's location, built on Next.js with Shadcn and React Query.",
+    tags: ["Next.js", "Google Maps API", "Google Places API", "Vercel", "Tailwind", "Shadcn", "React Query"],
   },
 ];
 
-export const faqItems = [
+export const about = {
+  eyebrow: "About",
+  heading: "I'm David, a full-stack developer who",
+  headingAccent: "designs in motion.",
+  body: "Most of my work is with startups and early teams, where one person often owns the product from the database schema to the last easing curve. I like that. It means fast iteration and nothing lost between design and code.",
+  capabilities: [
+    { label: "Product engineering", detail: "Next.js, Node.js, Prisma, PostgreSQL" },
+    { label: "Payments and accounts", detail: "Stripe, Better Auth, NextAuth" },
+    { label: "Motion and 3D", detail: "GSAP, Three.js, Framer Motion" },
+    { label: "Native apps", detail: "Capacitor for iOS and Android" },
+  ],
+};
+
+export type FaqItem = {
+  question: string;
+  /** Supports inline markdown links: [label](https://…) */
+  answer: string;
+  image?: { src: string; alt: string; width: number; height: number };
+};
+
+export const faqItems: readonly FaqItem[] = [
   {
     question: "Are you available for work?",
     answer:
-      "Yes, I am available for work. I am currently looking for a new opportunity. Please contact me if you have any questions.",
+      "Yes. I'm looking for my next role or project, full time or contract. Send me a message below and I'll get back to you.",
   },
   {
     question: "What is your process for building a project?",
     answer:
-      "I start with a focused conversation to understand your goals, constraints, and growth vision. From there, I outline a practical roadmap that fits your needs, timeline, and budget.",
+      "I start with a focused conversation to understand your goals, constraints and growth plans. From there I outline a practical roadmap that fits your needs, timeline and budget, then ship in small, reviewable steps.",
   },
   {
     question: "Are you active on GitHub?",
     answer:
-      "Yes, I am active on GitHub. You can find my [Github profile here](https://github.com/davidbbe). Most of my work with clients and some of my personal projects are private, but I have a few public repositories that you can check out.",
-    image: "/images/github-history.jpg",
-  },
-] as const;
-
-export const footerContact = {
-  title: "Send me a message",
-  body: "I am always looking for new opportunities. Please contact me if you have any questions or would like to discuss a potential project. I will get back to you as soon as possible.",
-};
-
-export const socialLinks = {
-  intro: "You can also find me on GitHub and LinkedIn — feel free to reach out or follow my work there.",
-  links: [
-    {
-      label: "GitHub",
-      href: "https://github.com/davidbbe",
-      icon: "github",
+      "Yes. You can find my [GitHub profile here](https://github.com/davidbbe). Most of my client work and some personal projects are private, but a few public repositories are there to look through.",
+    image: {
+      src: "/images/github-history.jpg",
+      alt: "David's GitHub contribution history",
+      width: 800,
+      height: 400,
     },
-    {
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/in/david-beauchamp-91307285/",
-      icon: "linkedin",
-    },
-  ],
+  },
+];
+
+export const contact = {
+  eyebrow: "Contact",
+  title: "Have a project",
+  titleSoft: "in mind?",
+  body: "Tell me a little about what you're building. I read every message and usually reply within a day.",
 };
 
-export type ProjectItem = {
-  title: string;
-  url: string;
-  description: string;
-  image: string;
-  featuredTags: readonly string[];
-  tags: readonly string[];
-};
-
-export const projectsData: readonly ProjectItem[] = [
-  {
-    title: "Greeting Card Fun",
-    url: "https://www.greetingcardfun.com",
-    description: "I designed and developed this application. It turns a favorite photo into a funny personalized e-card with AI image generation. Users pick a template, upload a face, customize the message, then download or share by link, email, text, or WhatsApp. It includes user accounts, credit-based pricing with Stripe, scheduled sending, and a community gallery of shared cards.",
-    image: "/images/portfolio/Greeting-Card-Fun.webp",
-    featuredTags: ["Next.js", "Gemini API", "Stripe", "GSAP"],
-    tags: ["Next.js", "React", "TypeScript", "Tailwind", "Prisma", "PostgreSQL", "Neon Database", "Stripe", "GSAP", "Vercel", "Better Auth", "Gemini API"],
-  },
-  {
-    title: "Underwater Hockey Map",
-    url: "https://uwhmap.com",
-    description: "I designed and developed this application. It uses the Google Maps API and Google Places API to view, create, or edit underwater hockey clubs around the world. It has features like login, user accounts, and CRUD functionality for users to dynamically manage the database and pages.",
-    image: "/images/portfolio/Underwater-Hockey-Map.jpg",
-    featuredTags: ["Next.js", "Google Maps API", "Google Places API"],
-    tags: ["Next.js", "NextAuth", "Prisma", "PostgreSQL", "Vercel", "Google Maps API", "Google Places API", "Tailwind", "Shadcn", "React Query"],
-  },
-  {
-    title: "Netflix Roulette",
-    url: "https://tvroulette.app",
-    description: "I designed and developed this application. It uses the IMDB, TMDB, OMDB, and JustWatch APIs to search for movies and TV shows. It features an interactive UI with multiple animations to retain user attention and engagement. This website has over 1.3k active monthy users and ranks very high on Google for the search term 'Netflix Roulette'.",
-    image: "/images/portfolio/Netflix-Roulette.webp",
-    featuredTags: ["Gatsby.js", "GSAP", "OMDB API"],
-    tags: ["Gatsby.js", "GSAP", "Styled Components", "React Query", "Contentful CMS", "Netlify", "IMDB API", "OMDB API"],
-  },
-  {
-    title: "Skate Dog (game app)",
-    url: "https://skatedog.daveb.co",
-    description: "I designed and developed this game. It is a simple game that uses Three.js to create a 3D environment and physics simulation. Its available as a web app and as a direct download native app for either iOS or Android. The native app is built with Capacitor and Neon NoSQL for the high score database.",
-    image: "/images/portfolio/Skate-Dog-the-game.jpg",
-    featuredTags: ["Vite", "Three.js", "Capacitor", "Xcode", "Android Studio"],
-    tags: ["React", "Vite", "Tailwind", "Three.js", "Capacitor", "Xcode", "Android Studio", "PostgreSQL", "Neon Database", "Vercel"],
-  },
-  {
-    title: "Restaurant Roulette",
-    url: "https://www.restaurantroulette.app",
-    description: "I designed and developed this application. It uses the Google Places API and Google Maps API to search for restaurants around the user's location.",
-    image: "/images/portfolio/Restaurant-Roulette.webp",
-    featuredTags: ["Next.js", "Google Maps API", "Google Places API"],
-    tags: ["Next.js", "Google Maps API", "Google Places API", "Vercel", "Tailwind", "Shadcn", "React Query"],
-  },
+export const socialLinks = [
+  { label: "GitHub", href: "https://github.com/davidbbe" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/david-beauchamp-91307285/" },
 ] as const;
-
-export const skillsData = [
-  "HTML",
-  "CSS",
-  "JavaScript",
-  "TypeScript",
-  "React",
-  "Next.js",
-  "Gatsby.js",
-  "Node.js",
-  "Tailwind",
-  "Styled Components",
-  "Shadcn/ui",
-  "Framer Motion",
-  "Prisma",
-  "React Query",
-  "GraphQL",
-  "PostgreSQL",
-  "Google Analytics",
-  "Google Tag Manager",
-  "Google Search Console"
-] as const;
-

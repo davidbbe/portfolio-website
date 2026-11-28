@@ -12,15 +12,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test:motion": "node --experimental-strip-types --test tests/scene-motion.test.mjs",
     "clean": "rm -rf .next"
   },
   "dependencies": {
     "@next/third-parties": "^16.3.3",
     "@react-email/render": "^2.1.0",
-    "@react-three/drei": "^10.7.8",
-    "@react-three/fiber": "^9.7.0",
-    "@react-three/postprocessing": "^3.1.0",
     "gsap": "^3.15.0",
     "lenis": "^1.3.26",
     "next": "^16.3.3",
@@ -28,9 +24,7 @@
     "react-dom": "^19.2.8",
     "react-email": "^6.9.3",
     "react-hot-toast": "^2.6.0",
-    "react-icons": "^5.7.0",
-    "resend": "^6.24.0",
-    "three": "^0.185.1"
+    "resend": "^6.24.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",

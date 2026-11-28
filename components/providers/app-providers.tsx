@@ -1,7 +1,6 @@
 "use client";
 
 import { Toaster } from "react-hot-toast";
-import { SceneStateProvider } from "@/context/scene-state-context";
 import SmoothScrollProvider from "./smooth-scroll-provider";
 
 export default function AppProviders({
@@ -11,10 +10,19 @@ export default function AppProviders({
 }) {
   return (
     <SmoothScrollProvider>
-      <SceneStateProvider>
-        {children}
-        <Toaster position="bottom-center" />
-      </SceneStateProvider>
+      {children}
+      <Toaster
+        position="bottom-center"
+        toastOptions={{
+          style: {
+            background: "#16181D",
+            color: "#F0F1EC",
+            border: "1px solid rgba(240, 241, 236, 0.12)",
+            borderRadius: "999px",
+            fontSize: "14px",
+          },
+        }}
+      />
     </SmoothScrollProvider>
   );
 }
